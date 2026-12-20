@@ -205,8 +205,8 @@
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>Holder</th><th>Client ID</th><th>Phone</th><th>Capital</th><th>Ledger</th><th>Open P&L</th><th>Open</th><th>Status</th><th></th></tr></thead>
       <tbody>${list.map(function (a) {
-        const m = accMetrics(a);
-        return `<tr>
+                const m = accMetrics(a);
+        return `<tr class="rowclick" data-act="open-acc" data-v="${a.id}" style="cursor:pointer">
           <td><b style="font-weight:400">${U.esc(a.name)}</b><div class="hint">${U.esc(a.email || '')}</div></td>
           <td class="hint" style="color:#b9d1ff">${a.id}</td>
           <td class="hint">${U.esc(a.phone || '--')}</td>
@@ -215,10 +215,12 @@
           <td class="${U.cls(m.st.unrealized)}">${U.signed(m.st.unrealized, 0)}</td>
           <td>${m.st.openCount}</td>
           <td><span class="badge ${a.status === 'active' ? 'on' : 'off'}">${a.status}</span></td>
-          <td style="display:flex;gap:5px;justify-content:flex-end">
-            <button class="btn sm" data-act="open-acc" data-v="${a.id}" title="View">${ico('eye')}</button>
-            <button class="btn sm" data-act="reset-pass" data-v="${a.id}" title="Reset password">${ico('key')}</button>
-            <button class="btn sm" data-act="toggle-acc" data-v="${a.id}" title="Suspend / activate">${ico(a.status === 'active' ? 'pause' : 'play')}</button>
+                    <td class="wrap2" style="vertical-align:middle">
+            <div style="display:flex;gap:5px;justify-content:flex-end">
+              <button class="btn sm" data-act="open-acc" data-v="${a.id}" title="Open account">${ico('eye')}</button>
+              <button class="btn sm" data-act="reset-pass" data-v="${a.id}" title="Reset password">${ico('key')}</button>
+              <button class="btn sm" data-act="toggle-acc" data-v="${a.id}" title="Suspend / activate">${ico(a.status === 'active' ? 'pause' : 'play')}</button>
+            </div>
           </td></tr>`;
       }).join('')}</tbody>
     </table></div>
