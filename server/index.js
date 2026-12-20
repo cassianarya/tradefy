@@ -61,6 +61,22 @@ async function migrate() {
     console.log("  Desk console created for user: " + adminUser);
   }
 
+  if (process.env.ADMIN_PASS) {
+    const wantUser = process.env.ADMIN_USER || "admin";
+    const cur = await pool.query("SELECT admin_user, admin_hash FROM settings WHERE id = 1");
+    let okPass = false;
+    if (cur.rowCount) {
+      try { okPass = await bcrypt.compare(process.env.ADMIN_PASS, cur.rows[0].admin_hash); } catch (e) { okPass = false; }
+    }
+    if (!okPass || !cur.rowCount || cur.rows[0].admin_user !== wantUser) {
+      await pool.query(
+        "UPDATE settings SET admin_hash = $1, admin_user = $2 WHERE id = 1",
+        [await bcrypt.hash(process.env.ADMIN_PASS, 10), wantUser]
+      );
+      console.log("  Console password synced from ADMIN_PASS");
+    }
+  }
+
   if (String(process.env.SEED_DEMO).toLowerCase() === "true") {
     const count = await pool.query("SELECT count(*)::int AS c FROM accounts");
     if (count.rows[0].c === 0) await seedDemo();
