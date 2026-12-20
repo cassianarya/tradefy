@@ -64,8 +64,8 @@
 
   /* ---------------- login ---------------- */
   function loginHTML() {
-    const conn = Api && Api.enabled
-      ? '<div class="lg-demo" id="connNote">Connected to the desk. Your trades are shared.</div>'
+        const conn = Api && Api.enabled
+      ? '<div class="lg-note" style="margin-top:14px">Use the Client ID and password given to you by the desk.</div>'
       : '<div class="lg-demo">Demo account &nbsp;<b>TD1001</b> / <b>trade123</b></div>';
     return `
 <div class="login">
@@ -76,12 +76,9 @@
     </div>
     <label class="fld"><span>Client ID or email</span><input class="inp" id="lgId" autocomplete="username" placeholder="e.g. TD1001" /></label>
     <label class="fld"><span>Password</span><input class="inp" id="lgPass" type="password" autocomplete="current-password" placeholder="••••••••" /></label>
-    <div class="lg-err" id="lgErr"></div>
+        <div class="lg-err" id="lgErr"></div>
     <button class="btn primary block" id="lgGo">Log in</button>
     ${conn}
-    <div class="lg-note">Accounts are issued by the desk. There is no self sign-up.</div>
-    <a class="lg-admin" href="admin.html">Desk control &rarr;</a>
-    <a class="lg-admin" href="download.html" style="color:#8fb6ff">Download project files &darr;</a>
   </div>
 </div>`;
   }
