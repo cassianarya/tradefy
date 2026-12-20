@@ -1,9 +1,10 @@
-/* Tradefy service worker — network first, cache as fallback, works offline */
-const CACHE = 'tradefy-v2';
+/* Tradefy service worker — network first, cache as fallback */
+const CACHE = 'tradefy-v3';
 const ASSETS = [
   './', 'index.html', 'admin.html', 'manifest.webmanifest',
-  'assets/styles.css', 'assets/config.js', 'assets/api.js', 'assets/feed.js',
-  'assets/core.js', 'assets/chart.js', 'assets/app.js', 'assets/admin.js',
+  'assets/styles.css?v=3', 'assets/config.js?v=3', 'assets/api.js?v=3',
+  'assets/feed.js?v=3', 'assets/core.js?v=3', 'assets/chart.js?v=3',
+  'assets/app.js?v=3', 'assets/admin.js?v=3',
   'assets/icon.svg', 'assets/icon-maskable.svg'
 ];
 
@@ -25,7 +26,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.pathname.startsWith('/api/')) return; /* never cache the book */
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-store' })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
