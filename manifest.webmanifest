@@ -1,0 +1,15 @@
+{
+  "name": "Tradefy — Virtual Trading Terminal",
+  "short_name": "Tradefy",
+  "description": "Paper trading for MCX and NSE futures and options with live candle charts. No real money.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
