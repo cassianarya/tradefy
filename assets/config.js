@@ -8,4 +8,4 @@
    Example:
      window.TRADEFY_API = 'https://tradefy.onrender.com';
    ============================================================ */
-window.TRADEFY_API = '';
+window.TRADEFY_API = 'https://tradefy-production.up.railway.app';
