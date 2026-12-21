@@ -299,12 +299,10 @@ app.post("/api/trade", async (req, res) => {
        FROM trades WHERE account_id = $1`,
       [acc.id]
     );
-    const a = agg.rows[0];
+        const a = agg.rows[0];
     const ledger = num(acc.capital) + num(a.realised) - num(a.brokerage);
     const avail = ledger - num(a.blocked);
-    if (margin > avail + 1) {
-      return res.status(400).json({ error: "Insufficient margin. Need " + margin.toFixed(2) + ", available " + avail.toFixed(2) + "." });
-    }
+    /* No balance requirement: a client may trade any size they like. */
 
     const fee = 50 * lots;
     const id = "T" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
