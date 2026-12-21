@@ -280,9 +280,6 @@
       if (!px || px <= 0 || isNaN(px)) return 'Enter a valid price.';
       const notional = px * inst.lot * lots;
       const margin = Feed.isOption(sym) ? notional : notional * (Store.db.settings.marginPct / 100);
-      if (margin > st.marginAvail + 1) return 'Insufficient margin. Need ' + U.inr(margin) + ', available ' + U.inr(st.marginAvail) + '.';
-      const cap = this.capFor(sym);
-      if (this.openLots(acc.id, sym) + lots > cap) return 'Practice limit: max ' + cap + ' lots in ' + sym + ' (session capacity).';
       return null;
     },
 
