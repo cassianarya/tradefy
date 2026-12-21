@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#070d18" />
 <title>Tradefy — Virtual Trading Terminal</title>
 <meta name="description" content="Tradefy is a virtual trading terminal for MCX and NSE futures and options. Paper trade with live candles. No real money." />
-<link rel="stylesheet" href="assets/styles.css?v=5" />
-<link rel="manifest" href="manifest.webmanifest?v=5" />
+<link rel="stylesheet" href="assets/styles.css?v=6" />
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-mobile-web-app-capable" content="yes" />
 <link rel="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="apple-mobile-web-app-title" content="Tradefy" />
-<link rel="apple-touch-icon" href="assets/icon.svg?v=5" />
+<link rel="apple-touch-icon" href="assets/icon.svg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ecb81'/%3E%3Cpath d='M18 22h28M32 22v24' stroke='%2303130d' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -55,16 +55,12 @@
     if (have.length) window.__tfxFail('Could not load: ' + have.join(', '));
   }, 2500);
 </script>
-<script src="assets/feed.js?v=5"></script>
-<script src="assets/config.js?v=5"></script>
-<script src="assets/api.js?v=5"></script>
-<script src="assets/core.js?v=5"></script>
-<script src="assets/chart.js?v=5"></script>
-<script src="assets/app.js?v=5"></script>
-<script>
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js?v=5', { updateViaCache: 'none' }).catch(function () {});
-  }
-</script>
+<script src="assets/feed.js?v=6"></script>
+<script src="assets/config.js?v=6"></script>
+<script src="assets/api.js?v=6"></script>
+<script src="assets/core.js?v=6"></script>
+<script src="assets/chart.js?v=6"></script>
+<script src="assets/app.js?v=6"></script>
+<script src="assets/patch.js?v=6"></script>
 </body>
 </html>
