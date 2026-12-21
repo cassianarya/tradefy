@@ -1,10 +1,10 @@
 /* Tradefy service worker — network first, cache as fallback */
-const CACHE = 'tradefy-v3';
+const CACHE = 'tradefy-v5';
 const ASSETS = [
-  './', 'index.html', 'admin.html', 'manifest.webmanifest',
-  'assets/styles.css?v=3', 'assets/config.js?v=3', 'assets/api.js?v=3',
-  'assets/feed.js?v=3', 'assets/core.js?v=3', 'assets/chart.js?v=3',
-  'assets/app.js?v=3', 'assets/admin.js?v=3',
+  './', 'index.html', 'manifest.webmanifest',
+  'assets/styles.css?v=5', 'assets/config.js?v=5', 'assets/api.js?v=5',
+  'assets/feed.js?v=5', 'assets/core.js?v=5', 'assets/chart.js?v=5',
+  'assets/app.js?v=5', 'assets/admin.js?v=5',
   'assets/icon.svg', 'assets/icon-maskable.svg'
 ];
 
