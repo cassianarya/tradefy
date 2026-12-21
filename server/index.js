@@ -572,8 +572,25 @@ app.get("/api/health", async (req, res) => {
 /* ------------------------------------------------------------
    static app (last, so /api wins)
    ------------------------------------------------------------ */
-app.use(express.static(ROOT, { extensions: ["html"] }));
-app.get("/admin", (req, res) => res.sendFile(path.join(ROOT, "admin.html")));
+/* the desk console lives at its own address and is never linked
+   from the client app, so clients cannot stumble into it */
+app.get(["/desk", "/desk/"], (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "admin.html"));
+});
+app.get(["/admin", "/admin.html"], (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(ROOT, "admin.html"));
+});
+
+/* HTML must never be cached, or clients keep running last week's app */
+app.use(express.static(ROOT, {
+  extensions: ["html"],
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith(".html")) res.set("Cache-Control", "no-store");
+    else res.set("Cache-Control", "public, max-age=300");
+  }
+}));
 
 /* ------------------------------------------------------------
    start
